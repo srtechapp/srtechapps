@@ -49,7 +49,7 @@
       <li>Brain Strike is an offline puzzle game. You do <strong>not</strong> need an account, and we do not ask for your email, phone number, real name or contacts.</li>
       <li>Your game progress is stored <strong>on your device</strong>. We do not run servers that receive it.</li>
       <li>Ads (if shown) are provided by Google AdMob, are <strong>never personalised</strong>, and are <strong>never shown to players under 13</strong> or players who did not give an age.</li>
-      <li>Crash reports help us fix bugs and can be switched off in Settings. Anonymous usage statistics are <strong>off unless a player aged 13 or over switches them on</strong>.</li>
+      <li>Optional Firebase crash diagnostics and usage analytics are disabled until an adult agrees in the app. They are not enabled for anyone under 18 or whose age is unknown. The choice can be changed in Settings.</li>
     </ul>
   </section>
 
@@ -60,7 +60,7 @@
       <li>The nickname and avatar you choose (any nickname is fine; you don't have to use your real name).</li>
       <li>Your <strong>age bracket</strong> (under 13, 13–17, or 18+) from the start-up question. Your birth year itself is <strong>not</strong> saved.</li>
       <li>Game progress: XP, coins, levels, stars, scores, achievements, streaks, challenge progress and saved in-progress games.</li>
-      <li>Settings (sound, vibration, reduce motion, privacy choices) and counters that limit how often ads appear.</li>
+      <li>Settings (sound, vibration, reduce motion, Firebase data choice) and counters that limit how often ads appear.</li>
     </ul>
     <h3>Device backup</h3>
     <p>If you have turned on Android's own backup on your device, Android may include this app data in your Google account backup, under Google's control. You can turn this off in your device settings.</p>
@@ -72,7 +72,7 @@
 
   <section>
     <h2>3. Age question</h2>
-    <p>When the app first opens, it asks for a year of birth with no answer pre-selected, works out an age bracket, and stores only that bracket. The bracket decides whether ads can be shown and whether usage statistics may be switched on.</p>
+    <p>When the app first opens, it asks for a year of birth with no answer pre-selected, works out an age bracket, and stores only that bracket. The bracket decides whether ads can be shown and whether Firebase data choices are available. Firebase diagnostics and analytics are disabled for anyone under 18 or whose age is unknown.</p>
   </section>
 
   <section>
@@ -88,17 +88,18 @@
   </section>
 
   <section>
-    <h2>5. Crash reports and usage statistics (Google Firebase)</h2>
-    <h3>Crash reports (Firebase Crashlytics)</h3>
-    <p>If the app crashes, it may send a crash report: what went wrong in the code, device model, Android version, app version, and a random installation identifier created by Crashlytics. It does not include your nickname or game data. You can switch crash reports off in <strong>Settings → Privacy &amp; ads</strong>.</p>
-    <h3>Usage statistics (Google Analytics for Firebase)</h3>
-    <p>Usage statistics are <strong>off by default</strong>. Only players aged 13 or over can switch them on, in Settings. When on, the app reports which games and levels are played, whether a level was completed and with how many stars, tutorial completion, and that a card was shared (not the card itself). Firebase also records a random app-instance identifier, device and app information, and approximate location (country or region, derived from your IP address). The advertising ID, Android ID and ad-personalisation signals are switched off.</p>
+    <h2>5. Crash reports and usage analytics (Google Firebase)</h2>
+    <p>When Firebase is configured for the app, both crash reporting and usage analytics are disabled until an adult player explicitly agrees to the combined Firebase data choice shown in the app. Choosing “No thanks” keeps both disabled. The choice is stored on the device and can be changed at any time in <strong>Settings → Privacy &amp; ads → Manage Firebase data choices</strong>. These features are unavailable for anyone under 18 or whose age is unknown. We do not use Firebase telemetry in debug builds.</p>
+    <h3>Crash diagnostics (Firebase Crashlytics)</h3>
+    <p>Crashlytics helps us find and fix app failures. After consent, it may send crash traces and stack information, device model, Android version, app version and a pseudonymous installation identifier to Google/Firebase. The app does not intentionally attach your nickname, avatar or saved game progress. While collection is disabled, Crashlytics may still store crash information locally on the device; if you later agree, stored information may also be sent. If you decline or turn collection off, the app asks Crashlytics to delete unsent reports; the SDK handles this asynchronously.</p>
+    <h3>Usage analytics (Google Analytics for Firebase)</h3>
+    <p>Analytics helps us understand which game features are used and improve gameplay. After consent, the app reports game, track and level activity, whether a level was completed successfully, stars earned, tutorial completion, and that a card was shared (not the card or its contents). Google Analytics also automatically collects app interaction and session information, device/app details and a pseudonymous app-instance identifier; Google may infer approximate location from the connection. The app does not intentionally send your nickname, avatar or saved progress as analytics events. The advertising ID, Android ID and ad-personalisation signals are disabled. These data are sent to Google/Firebase to provide crash reporting and analytics; Brain Strike does not sell them.</p>
     <p>Firebase is provided by Google: <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
   </section>
 
   <section>
     <h2>6. Children</h2>
-    <p>Brain Strike is designed to be suitable for a general audience, including children. For players under 13 (or who did not give an age): no ads are requested, usage statistics cannot be switched on, and no personal information such as name, email or contacts is requested. Crash reports may be sent to help keep the app working; a parent can switch them off in Settings.</p>
+    <p>Brain Strike is designed to be suitable for a general audience, including children. For anyone under 18 or whose age is unknown: this app does not enable Firebase usage analytics or crash reporting. No account is required, and the app does not ask for a real name, email or contacts. Ads remain unavailable to players under 13 or whose age is unknown.</p>
     <p>If you believe a child has provided personal information to us, contact us using the details below and we will help.</p>
   </section>
 
@@ -117,17 +118,17 @@
       <tr><th>Service</th><th>Purpose</th><th>Data</th><th>Policy</th></tr>
       <tr><td>Google AdMob</td><td>Ads for players 13+</td><td>IP address, device and app info, ad interactions</td><td><a href="https://policies.google.com/privacy">Google</a></td></tr>
       <tr><td>Google User Messaging Platform</td><td>Consent messages where required</td><td>Your consent choice, device info</td><td><a href="https://policies.google.com/privacy">Google</a></td></tr>
-      <tr><td>Firebase Crashlytics</td><td>Crash reports</td><td>Crash traces, device and app info, installation ID</td><td><a href="https://firebase.google.com/support/privacy">Firebase</a></td></tr>
-      <tr><td>Google Analytics for Firebase</td><td>Opt-in usage statistics (13+)</td><td>Game and level events, app-instance ID, device info, approximate location</td><td><a href="https://firebase.google.com/support/privacy">Firebase</a></td></tr>
+      <tr><td>Firebase Crashlytics</td><td>Crash diagnosis after adult consent</td><td>Crash traces, device/app info, pseudonymous installation identifier</td><td><a href="https://firebase.google.com/support/privacy">Firebase</a></td></tr>
+      <tr><td>Google Analytics for Firebase</td><td>Gameplay improvement after adult consent</td><td>App/session information, gameplay events, app-instance ID, device/app info</td><td><a href="https://firebase.google.com/support/privacy">Firebase</a></td></tr>
     </table>
     </div>
-    <p>We do not sell your information, and we do not share it with anyone else.</p>
+    <p>We do not sell your information. When you agree to Firebase data collection, the information described above is shared with Google/Firebase to provide those services. Google also processes AdMob data as described in the advertising section.</p>
   </section>
 
   <section>
     <h2>9. Your choices and rights</h2>
     <ul>
-      <li>Switch crash reports and usage statistics on or off in Settings, and change ad-consent choices under "Privacy options" when shown.</li>
+      <li>Adults can agree to or turn off crash diagnostics and usage analytics together at any time in <strong>Settings → Privacy &amp; ads → Manage Firebase data choices</strong>. You can also change ad-consent choices under "Privacy options" when shown.</li>
       <li>Delete all game data on your device with <strong>Settings → Reset all progress</strong>, or by uninstalling the app.</li>
       <li>Depending on where you live, you may have rights to access, correct or delete personal information, or to object to its use. Because we don't hold your game data on our servers, most requests are handled on your device. For anything else, including information processed by Google services for this app, contact us.</li>
     </ul>
